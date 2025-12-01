@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Soft-Tip Darts Checkout Guide (Master-Out, Voice)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #111827;
+      color: #e5e7eb;
+    }
+    h1 {
+      margin-bottom: 0.5rem;
+    }
+    .card {
+      background: #1f2937;
+      border-radius: 12px;
+      padding: 16px 20px;
+      max-width: 950px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+    .inline-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 8px;
+    }
+    .inline-row label {
+      display: flex;
+      align-items: center;
+      margin-top: 0;
+    }
+    .inline-row input[type="checkbox"] {
+      width: auto;
+      margin-right: 6px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border-radius: 6px;
+      border: 1px solid #374151;
+      background: #111827;
+      color: #e5e7eb;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 14px;
+      cursor: pointer;
+      font-weight: bold;
+      border-color: #10b981;
+    }
+    button:hover {
+      background: #065f46;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .btn-row button {
+      flex: 1 1 180px;
+    }
+    .result {
+      margin-top: 16px;
+      border-top: 1px solid #374151;
+      padding-top: 12px;
+    }
+    .result p {
+      margin: 4px 0;
+    }
+    .route {
+      font-family: "Consolas", "Courier New", monospace;
+    }
+    .note {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 8px;
+      max-width: 950px;
+    }
+    .all-routes {
+      margin-top: 12px;
+      max-height: 260px;
+      overflow-y: auto;
+      border-top: 1px solid #374151;
+      padding-top: 8px;
+    }
+    .all-routes ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+      font-size: 0.85rem;
+    }
+    .all-routes li {
+      margin: 2px 0;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #374151;
+      margin-left: 6px;
+      color: #e5e7eb;
+    }
+    .voice-status {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <h1>Soft-Tip Darts Checkout (Master-Out, Voice)</h1>
+  <p class="note">
+    Say things like: “81”, “81 left”, “favorite number 20”, “favorite finish double 16”,
+    “checkout”, “next route”, “simulate miss single 20”, “repeat”. Tap 🔊 Enable first on mobile to hear prompts.
+  </p>
+  <div class="card">
+    <label for="scoreInput">Remaining Score</label>
+    <input id="scoreInput" type="number" min="1" max="180" value="81" />
+
+    <label for="favHit">Favorite Number to Hit (any S/D/T of this, or bull)</label>
+    <select id="favHit">
+      <option value="none">No preference</option>
+      <option value="20">20</option>
+      <option value="19">19</option>
+      <option value="18">18</option>
+      <option value="17">17</option>
+      <option value="16">16</option>
+      <option value="15">15</option>
+      <option value="14">14</option>
+      <option value="13">13</option>
+      <option value="12">12</option>
+      <option value="11">11</option>
+      <option value="10">10</option>
+      <option value="9">9</option>
+      <option value="8">8</option>
+      <option value="7">7</option>
+      <option value="6">6</option>
+      <option value="5">5</option>
+      <option value="4">4</option>
+      <option value="3">3</option>
+      <option value="2">2</option>
+      <option value="1">1</option>
+      <option value="BULL">Single/Bull (any bull)</option>
+      <option value="SB">Single Bull only (25)</option>
+    </select>
+
+    <label for="favFinish">Favorite Checkout Dart (final dart)</label>
+    <select id="favFinish">
+      <option value="none">No preference</option>
+      <option value="BULL">BULL (50)</option>
+      <option value="SB">SB (25)</option>
+      <!-- Doubles -->
+      <option value="D20">D20 (40)</option>
+      <option value="D18">D18 (36)</option>
+      <option value="D16">D16 (32)</option>
+      <option value="D15">D15 (30)</option>
+      <option value="D14">D14 (28)</option>
+      <option value="D12">D12 (24)</option>
+      <option value="D10">D10 (20)</option>
+      <option value="D8">D8 (16)</option>
+      <option value="D6">D6 (12)</option>
+      <option value="D4">D4 (8)</option>
+      <option value="D2">D2 (4)</option>
+      <!-- Triples -->
+      <option value="T20">T20 (60)</option>
+      <option value="T19">T19 (57)</option>
+      <option value="T18">T18 (54)</option>
+      <option value="T17">T17 (51)</option>
+      <option value="T16">T16 (48)</option>
+      <option value="T15">T15 (45)</option>
+      <option value="T14">T14 (42)</option>
+      <option value="T13">T13 (39)</option>
+      <option value="T12">T12 (36)</option>
+    </select>
+
+    <div class="inline-row" style="margin-top:12px;">
+      <label><input type="checkbox" id="preferBull" /> Prefer bull-heavy routes</label>
+      <label><input type="checkbox" id="preferTop" /> Prefer 20s &amp; 19s</label>
+      <label><input type="checkbox" id="avoidWeirdTriples" /> Avoid awkward triples (T11, T13, T9, T7)</label>
+    </div>
+
+    <label for="missHit" style="margin-top:12px;">On miss, treat first dart as hitting:</label>
+    <select id="missHit">
+      <option value="singleFirst">Single of first target (auto)</option>
+      <option value="SB">SB (25)</option>
+      <option value="BULL">BULL (50)</option>
+      <!-- Singles -->
+      <option value="S20">S20</option>
+      <option value="S19">S19</option>
+      <option value="S18">S18</option>
+      <option value="S17">S17</option>
+      <option value="S16">S16</option>
+      <option value="S15">S15</option>
+      <option value="S14">S14</option>
+      <option value="S13">S13</option>
+      <option value="S12">S12</option>
+      <option value="S11">S11</option>
+      <option value="S10">S10</option>
+      <option value="S9">S9</option>
+      <option value="S8">S8</option>
+      <option value="S7">S7</option>
+      <option value="S6">S6</option>
+      <option value="S5">S5</option>
+      <option value="S4">S4</option>
+      <option value="S3">S3</option>
+      <option value="S2">S2</option>
+      <option value="S1">S1</option>
+      <!-- Doubles -->
+      <option value="D20">D20</option>
+      <option value="D19">D19</option>
+      <option value="D18">D18</option>
+      <option value="D17">D17</option>
+      <option value="D16">D16</option>
+      <option value="D15">D15</option>
+      <option value="D14">D14</option>
+      <option value="D13">D13</option>
+      <option value="D12">D12</option>
+      <option value="D11">D11</option>
+      <option value="D10">D10</option>
+      <option value="D9">D9</option>
+      <option value="D8">D8</option>
+      <option value="D7">D7</option>
+      <option value="D6">D6</option>
+      <option value="D5">D5</option>
+      <option value="D4">D4</option>
+      <option value="D3">D3</option>
+      <option value="D2">D2</option>
+      <option value="D1">D1</option>
+      <!-- Triples -->
+      <option value="T20">T20</option>
+      <option value="T19">T19</option>
+      <option value="T18">T18</option>
+      <option value="T17">T17</option>
+      <option value="T16">T16</option>
+      <option value="T15">T15</option>
+      <option value="T14">T14</option>
+      <option value="T13">T13</option>
+      <option value="T12">T12</option>
+      <option value="T11">T11</option>
+      <option value="T10">T10</option>
+      <option value="T9">T9</option>
+      <option value="T8">T8</option>
+      <option value="T7">T7</option>
+      <option value="T6">T6</option>
+      <option value="T5">T5</option>
+      <option value="T4">T4</option>
+      <option value="T3">T3</option>
+      <option value="T2">T2</option>
+      <option value="T1">T1</option>
+    </select>
+
+    <div class="btn-row">
+      <button id="calcBtn">Get Checkout</button>
+      <button id="missBtn">Simulate Miss</button>
+      <button id="voiceBtn">🎙️ Start / Stop Voice</button>
+      <button id="audioBtn">🔊 Enable Voice Prompts</button>
+    </div>
+    <div class="voice-status" id="voiceStatus">Voice: idle</div>
+    <div class="voice-status" id="audioStatus">Audio: not enabled</div>
+
+    <div class="result" id="resultBox"></div>
+  </div>
+
+  <script>
+    // -----------------------------
+    // Dart definitions
+    // -----------------------------
+    const darts = [];
+
+    for (let n = 1; n <= 20; n++) {
+      darts.push({ code: `S${n}`, value: n, base: "S", num: n });
+    }
+    for (let n = 1; n <= 20; n++) {
+      darts.push({ code: `D${n}`, value: 2 * n, base: "D", num: n });
+    }
+    for (let n = 1; n <= 20; n++) {
+      darts.push({ code: `T${n}`, value: 3 * n, base: "T", num: n });
+    }
+    darts.push({ code: "SB", value: 25, base: "SB", num: 25 });
+    darts.push({ code: "BULL", value: 50, base: "BULL", num: 50 });
+
+    const dartValueMap = {};
+    darts.forEach(d => { dartValueMap[d.code] = d.value; });
+
+    // -----------------------------
+    // Precompute routes (1–180, up to 3 darts)
+    // -----------------------------
+    const allRoutesByScore = {};
+    const seenByScore = {};
+
+    function addRoute(sum, route) {
+      if (sum < 1 || sum > 180) return;
+      const key = route.join(",");
+      if (!seenByScore[sum]) {
+        seenByScore[sum] = new Set();
+        allRoutesByScore[sum] = [];
+      }
+      if (!seenByScore[sum].has(key)) {
+        seenByScore[sum].add(key);
+        allRoutesByScore[sum].push(route);
+      }
+    }
+
+    for (const d1 of darts) addRoute(d1.value, [d1.code]);
+    for (const d1 of darts) {
+      for (const d2 of darts) {
+        const sum = d1.value + d2.value;
+        if (sum <= 180) addRoute(sum, [d1.code, d2.code]);
+      }
+    }
+    for (const d1 of darts) {
+      for (const d2 of darts) {
+        const partial = d1.value + d2.value;
+        if (partial > 180) continue;
+        for (const d3 of darts) {
+          const sum = partial + d3.value;
+          if (sum <= 180) addRoute(sum, [d1.code, d2.code, d3.code]);
+        }
+      }
+    }
+
+    // -----------------------------
+    // Ranking helpers & prefs
+    // -----------------------------
+    const awkwardTriples = new Set(["T11", "T13", "T9", "T7"]);
+    let audioEnabled = false;
+
+    function dartPref(code) {
+      if (code === "BULL") return 350;
+      if (code === "SB") return 125;
+      const type = code[0];
+      const num = parseInt(code.slice(1), 10);
+      let base = 0;
+      if (type === "T") base = 400;
+      else if (type === "D") base = 200;
+      else if (type === "S") base = 0;
+      return base + num;
+    }
+
+    function routeBaseScore(route) {
+      const lengthScore = route.length * 1000;
+      const first = route[0];
+      const firstPref = dartPref(first);
+      const totalPref = route.reduce((acc, d) => acc + dartPref(d), 0);
+      return lengthScore - firstPref * 5 - totalPref;
+    }
+
+    function hasFavHit(route, favHit) {
+      if (!favHit || favHit === "none") return false;
+
+      if (favHit === "BULL") {
+        return route.some(d => d === "BULL" || d === "SB");
+      }
+      if (favHit === "SB") {
+        return route.some(d => d === "SB");
+      }
+      const n = parseInt(favHit, 10);
+      if (isNaN(n)) return false;
+      return route.some(d => {
+        const m = parseInt(d.replace(/\D/g, ""), 10);
+        return m === n;
+      });
+    }
+
+    function favFinishMatch(route, favFinish) {
+      if (!favFinish || favFinish === "none") return false;
+      const last = route[route.length - 1];
+      return last === favFinish;
+    }
+
+    function routeUsesBull(route) {
+      return route.some(d => d === "BULL" || d === "SB");
+    }
+
+    function routeUsesTopNumbers(route) {
+      return route.some(d => {
+        const n = parseInt(d.replace(/\D/g, ""), 10);
+        return n === 19 || n === 20;
+      });
+    }
+
+    function routeHasAwkwardTriple(route) {
+      return route.some(d => awkwardTriples.has(d));
+    }
+
+    function getPrefs() {
+      return {
+        preferBull: document.getElementById("preferBull").checked,
+        preferTop: document.getElementById("preferTop").checked,
+        avoidWeirdTriples: document.getElementById("avoidWeirdTriples").checked
+      };
+    }
+
+    function rankRoute(route, favHit, favFinish, prefs) {
+      let score = routeBaseScore(route);
+
+      if (hasFavHit(route, favHit)) score -= 800;
+      if (favFinishMatch(route, favFinish)) score -= 1200;
+      if (prefs.preferBull && routeUsesBull(route)) score -= 600;
+      if (prefs.preferTop && routeUsesTopNumbers(route)) score -= 500;
+      if (prefs.avoidWeirdTriples && routeHasAwkwardTriple(route)) score += 700;
+
+      return score;
+    }
+
+    function getSortedRoutes(score, favHit, favFinish, prefs) {
+      const routes = allRoutesByScore[score] || [];
+      if (!routes.length) return [];
+      const sorted = [...routes].sort(
+        (a, b) => rankRoute(a, favHit, favFinish, prefs) - rankRoute(b, favHit, favFinish, prefs)
+      );
+      const unique = [];
+      const seen = new Set();
+      for (const r of sorted) {
+        const key = r.join(",");
+        if (seen.has(key)) continue;
+        seen.add(key);
+        unique.push(r);
+      }
+      return unique;
+    }
+
+    function getTopRoutes(score, favHit, favFinish, prefs, maxRoutes = 3) {
+      const sorted = getSortedRoutes(score, favHit, favFinish, prefs);
+      return sorted.slice(0, maxRoutes);
+    }
+
+    // -----------------------------
+    // Miss logic
+    // -----------------------------
+    function computeMissRemaining(score, bestRoute, missHitMode) {
+      if (!bestRoute || !bestRoute.length) return null;
+
+      let desc = "";
+      let missValue = null;
+
+      if (missHitMode === "singleFirst") {
+        const first = bestRoute[0];
+        if (first === "BULL" || first === "SB") {
+          missValue = 25;
+          desc = "single bull";
+        } else {
+          const n = parseInt(first.replace(/\D/g, ""), 10);
+          if (isNaN(n)) return null;
+          missValue = n;
+          desc = `single ${n}`;
+        }
+      } else {
+        if (!(missHitMode in dartValueMap)) return null;
+        missValue = dartValueMap[missHitMode];
+        desc = codeToSpeech(missHitMode);
+      }
+
+      const remaining = score - missValue;
+      if (remaining <= 0 || remaining > 180) return null;
+      return { remaining, desc };
+    }
+
+    // -----------------------------
+    // Global state
+    // -----------------------------
+    let lastScore = 81;
+    let lastBestRoute = null;
+    let lastRoutes = [];
+    let currentRouteIndex = 0;
+
+    // -----------------------------
+    // Speech helpers
+    // -----------------------------
+    function codeToSpeech(code) {
+      if (code === "BULL") return "bull";
+      if (code === "SB") return "single bull";
+      const type = code[0];
+      const num = parseInt(code.slice(1), 10);
+      const names = { "S": "single", "D": "double", "T": "triple" };
+      return `${names[type] || ""} ${num}`;
+    }
+
+    function routeToSpeech(route) {
+      return route.map(codeToSpeech).join(", then ");
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) {
+        const el = document.getElementById("audioStatus");
+        if (el) el.textContent = "Audio: not supported (no speechSynthesis).";
+        return;
+      }
+      if (!audioEnabled) {
+        console.log("speech blocked until audio is enabled:", text);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = 1;
+      utter.pitch = 1;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function enableAudio() {
+      if (!("speechSynthesis" in window)) {
+        alert("Your browser does not support speech output.");
+        const el = document.getElementById("audioStatus");
+        if (el) el.textContent = "Audio: not supported";
+        return;
+      }
+      audioEnabled = true;
+      const el = document.getElementById("audioStatus");
+      if (el) el.textContent = "Audio: enabled";
+
+      const testUtter = new SpeechSynthesisUtterance("Voice prompts enabled.");
+      window.speechSynthesis.speak(testUtter);
+    }
+
+    // -----------------------------
+    // Render & actions
+    // -----------------------------
+    function renderResult() {
+      const box = document.getElementById("resultBox");
+      const scoreInput = document.getElementById("scoreInput");
+      const favHitSelect = document.getElementById("favHit");
+      const favFinishSelect = document.getElementById("favFinish");
+      const missHitSelect = document.getElementById("missHit");
+
+      const rawScore = parseInt(scoreInput.value, 10);
+      const favHit = favHitSelect.value;
+      const favFinish = favFinishSelect.value;
+      const missHitMode = missHitSelect.value;
+      const prefs = getPrefs();
+
+      if (isNaN(rawScore) || rawScore < 1 || rawScore > 180) {
+        box.innerHTML = `<p>Please enter a score between 1 and 180.</p>`;
+        lastBestRoute = null;
+        lastScore = rawScore;
+        lastRoutes = [];
+        return;
+      }
+
+      const routes = getTopRoutes(rawScore, favHit, favFinish, prefs, 3);
+      const allRoutes = getSortedRoutes(rawScore, favHit, favFinish, prefs);
+
+      if (!routes.length) {
+        box.innerHTML = `
+          <p>No checkout route found for <strong>${rawScore}</strong>.</p>
+          <p class="note">This is unusual for soft-tip master-out with 3 darts.</p>
+        `;
+        lastBestRoute = null;
+        lastScore = rawScore;
+        lastRoutes = [];
+        return;
+      }
+
+      const best = routes[0];
+      const alt1 = routes[1];
+      const alt2 = routes[2];
+
+      lastBestRoute = best;
+      lastScore = rawScore;
+      lastRoutes = routes;
+      currentRouteIndex = 0;
+
+      const missInfo = computeMissRemaining(rawScore, best, missHitMode);
+      let missText = "";
+      if (missInfo) {
+        missText = `If first dart hits ${missInfo.desc}: ${missInfo.remaining} left (say "simulate miss" or press Simulate Miss).`;
+      } else {
+        missText = "(miss setting leads to no valid remaining score)";
+      }
+
+      let html = `
+        <p><strong>Score:</strong> ${rawScore}</p>
+        <p><strong>Best Route:</strong> <span class="route">${best.join(" – ")}</span></p>
+        <p><strong>Alternative 1:</strong> <span class="route">${alt1 ? alt1.join(" – ") : "-"}</span></p>
+        <p><strong>Alternative 2:</strong> <span class="route">${alt2 ? alt2.join(" – ") : "-"}</span></p>
+        <p><strong>Favorite Hit:</strong> ${favHit === "none" ? "None" : favHit}</p>
+        <p><strong>Favorite Finish:</strong> ${favFinish === "none" ? "None" : favFinish}</p>
+        <p><strong>Miss Mode:</strong> ${
+          missHitMode === "singleFirst" ? "Single of first target" : missHitMode
+        }</p>
+        <p><strong>Miss Logic (preview):</strong> ${missText}</p>
+      `;
+
+      html += `<div class="all-routes"><p><strong>All Possible Routes (sorted by preferences):</strong></p><ul>`;
+      allRoutes.forEach((r, idx) => {
+        let tags = "";
+        if (idx === 0) tags += `<span class="tag">BEST</span>`;
+        if (hasFavHit(r, favHit)) tags += `<span class="tag">Fav Hit</span>`;
+        if (favFinishMatch(r, favFinish)) tags += `<span class="tag">Fav Finish</span>`;
+        if (routeUsesBull(r)) tags += `<span class="tag">Bull</span>`;
+        if (routeUsesTopNumbers(r)) tags += `<span class="tag">20/19</span>`;
+        if (routeHasAwkwardTriple(r)) tags += `<span class="tag">Awk T</span>`;
+        html += `<li><span class="route">${r.join(" – ")}</span>${tags}</li>`;
+      });
+      html += `</ul></div>`;
+
+      box.innerHTML = html;
+
+      speak(`Best route for ${rawScore}: ${routeToSpeech(best)}.`);
+    }
+
+    function simulateMiss() {
+      const scoreInput = document.getElementById("scoreInput");
+      const favHitSelect = document.getElementById("favHit");
+      const favFinishSelect = document.getElementById("favFinish");
+      const missHitSelect = document.getElementById("missHit");
+
+      const favHit = favHitSelect.value;
+      const favFinish = favFinishSelect.value;
+      const missHitMode = missHitSelect.value;
+      const prefs = getPrefs();
+      const baseScore = lastScore;
+      const best = lastBestRoute;
+
+      if (!best) {
+        alert("No best route available to simulate a miss. Calculate a route first.");
+        return;
+      }
+
+      const missInfo = computeMissRemaining(baseScore, best, missHitMode);
+      if (!missInfo) {
+        alert("This miss choice does not leave a valid remaining score (<=0 or >180).");
+        return;
+      }
+
+      const newScore = missInfo.remaining;
+      scoreInput.value = newScore;
+
+      renderResult();
+      speak(`After your miss on ${missInfo.desc}, you have ${newScore} left.`);
+    }
+
+    function speakCurrentRoute() {
+      if (!lastRoutes.length) {
+        speak("No route calculated yet.");
+        return;
+      }
+      const route = lastRoutes[currentRouteIndex] || lastRoutes[0];
+      speak(`Route ${currentRouteIndex + 1}: ${routeToSpeech(route)}.`);
+    }
+
+    function nextRoute() {
+      if (!lastRoutes.length) {
+        speak("No route calculated yet.");
+        return;
+      }
+      currentRouteIndex = (currentRouteIndex + 1) % lastRoutes.length;
+      speakCurrentRoute();
+    }
+
+    // -----------------------------
+    // Voice recognition
+    // -----------------------------
+    let recognition = null;
+    let recognizing = false;
+
+    function updateVoiceStatus(text) {
+      const el = document.getElementById("voiceStatus");
+      el.textContent = "Voice: " + text;
+    }
+
+    function setupVoice() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        updateVoiceStatus("not supported in this browser.");
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.continuous = true;
+      recognition.interimResults = false;
+      recognition.lang = "en-US"; // you can try "en-GB" or others if you like
+
+      recognition.onstart = () => {
+        recognizing = true;
+        updateVoiceStatus("listening...");
+      };
+
+      recognition.onend = () => {
+        recognizing = false;
+        updateVoiceStatus("stopped");
+      };
+
+      recognition.onerror = (event) => {
+        console.error("Speech recognition error:", event.error);
+        updateVoiceStatus("error: " + event.error);
+      };
+
+      recognition.onresult = (event) => {
+        const last = event.results[event.results.length - 1];
+        if (!last.isFinal) return;
+        const text = last[0].transcript.trim().toLowerCase();
+        console.log("Heard:", text);
+        updateVoiceStatus("heard: " + text);
+        handleVoiceCommand(text);
+      };
+    }
+
+    function toggleVoice() {
+      if (!recognition) {
+        setupVoice();
+        if (!recognition) {
+          alert("Speech recognition not supported in this browser.");
+          return;
+        }
+      }
+      if (recognizing) {
+        recognition.stop();
+      } else {
+        recognition.start();
+      }
+    }
+
+    // -----------------------------
+    // Voice command parser
+    // -----------------------------
+    function extractNumber(text) {
+      const m = text.match(/(\d+)/);
+      return m ? parseInt(m[1], 10) : null;
+    }
+
+    function handleVoiceCommand(text) {
+      // 1) PURE NUMBER = SCORE
+      const onlyNumberMatch = text.match(/^\s*(\d+)\s*$/);
+      if (onlyNumberMatch) {
+        const n = parseInt(onlyNumberMatch[1], 10);
+        if (n >= 1 && n <= 180) {
+          document.getElementById("scoreInput").value = n;
+          speak(`Score set to ${n}.`);
+          renderResult();
+          return;
+        }
+      }
+
+      // 2) SCORE / POINTS / LEFT / REMAINING
+      if (
+        text.includes("score") ||
+        text.includes("points") ||
+        text.includes("point") ||
+        text.includes("left") ||
+        text.includes("remaining")
+      ) {
+        const n = extractNumber(text);
+        if (n && n >= 1 && n <= 180) {
+          document.getElementById("scoreInput").value = n;
+          speak(`Score set to ${n}.`);
+          renderResult();
+          return;
+        }
+      }
+
+      // FAVORITE NUMBER
+      if (text.includes("favorite number") || text.includes("favourite number")) {
+        if (text.includes("bull")) {
+          document.getElementById("favHit").value = "BULL";
+          speak("Favorite number set to bull.");
+          renderResult();
+          return;
+        }
+        const n = extractNumber(text);
+        if (n && n >= 1 && n <= 20) {
+          document.getElementById("favHit").value = String(n);
+          speak(`Favorite number set to ${n}.`);
+          renderResult();
+          return;
+        }
+      }
+
+      // FAVORITE FINISH
+      if (text.includes("favorite finish") || text.includes("favourite finish")) {
+        if (text.includes("bull")) {
+          if (text.includes("single bull") || text.includes("outer bull")) {
+            document.getElementById("favFinish").value = "SB";
+            speak("Favorite finish set to single bull.");
+          } else {
+            document.getElementById("favFinish").value = "BULL";
+            speak("Favorite finish set to bull.");
+          }
+          renderResult();
+          return;
+        }
+        const n = extractNumber(text);
+        if (n && n >= 1 && n <= 20) {
+          let code = null;
+          if (text.includes("double")) code = "D" + n;
+          else if (text.includes("triple")) code = "T" + n;
+          if (code && document.querySelector(`#favFinish option[value="${code}"]`)) {
+            document.getElementById("favFinish").value = code;
+            speak(`Favorite finish set to ${codeToSpeech(code)}.`);
+            renderResult();
+            return;
+          }
+        }
+      }
+
+      // PREFERENCES
+      if (text.includes("prefer bull")) {
+        const cb = document.getElementById("preferBull");
+        cb.checked = !text.includes("off");
+        speak(`Prefer bull is ${cb.checked ? "on" : "off"}.`);
+        renderResult();
+        return;
+      }
+
+      if (text.includes("prefer twenty") || text.includes("prefer 20") || text.includes("prefer top")) {
+        const cb = document.getElementById("preferTop");
+        cb.checked = !text.includes("off");
+        speak(`Prefer twenties and nineteens is ${cb.checked ? "on" : "off"}.`);
+        renderResult();
+        return;
+      }
+
+      if (text.includes("avoid triple") || text.includes("avoid weird")) {
+        const cb = document.getElementById("avoidWeirdTriples");
+        cb.checked = !text.includes("off");
+        speak(`Avoid awkward triples is ${cb.checked ? "on" : "off"}.`);
+        renderResult();
+        return;
+      }
+
+      // CHECKOUT / CALCULATE
+      if (text.includes("checkout") || text.includes("calculate") || text.includes("best route")) {
+        renderResult();
+        return;
+      }
+
+      // NEXT ROUTE / ALTERNATIVE
+      if (
+        text.includes("next route") ||
+        text.includes("alternative") ||
+        text.includes("alt route") ||
+        text.includes("another route")
+      ) {
+        nextRoute();
+        return;
+      }
+
+      // SIMULATE MISS
+      if (text.includes("simulate miss") || text.includes("miss")) {
+        const missSel = document.getElementById("missHit");
+        if (text.includes("single first")) {
+          missSel.value = "singleFirst";
+        } else if (text.includes("bull")) {
+          if (text.includes("single bull") || text.includes("outer bull")) {
+            missSel.value = "SB";
+          } else {
+            missSel.value = "BULL";
+          }
+        } else {
+          const n = extractNumber(text);
+          if (n && n >= 1 && n <= 20) {
+            if (text.includes("double")) missSel.value = "D" + n;
+            else if (text.includes("triple")) missSel.value = "T" + n;
+            else missSel.value = "S" + n;
+          }
+        }
+        simulateMiss();
+        return;
+      }
+
+      // REPEAT
+      if (text.includes("repeat")) {
+        speakCurrentRoute();
+        return;
+      }
+
+      // RESET
+      if (text.includes("reset")) {
+        document.getElementById("favHit").value = "none";
+        document.getElementById("favFinish").value = "none";
+        document.getElementById("preferBull").checked = false;
+        document.getElementById("preferTop").checked = false;
+        document.getElementById("avoidWeirdTriples").checked = false;
+        speak("Preferences reset.");
+        renderResult();
+        return;
+      }
+
+      // Fallback
+      speak("Sorry, I did not understand that command.");
+    }
+
+    // -----------------------------
+    // Wire up buttons & init
+    // -----------------------------
+    document.getElementById("calcBtn").addEventListener("click", renderResult);
+    document.getElementById("missBtn").addEventListener("click", simulateMiss);
+    document.getElementById("voiceBtn").addEventListener("click", toggleVoice);
+    document.getElementById("audioBtn").addEventListener("click", enableAudio);
+
+    document.getElementById("scoreInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") renderResult();
+    });
+
+    updateVoiceStatus("idle (tap 🎙️ to use voice)");
+    const audioStatusEl = document.getElementById("audioStatus");
+    if (audioStatusEl) audioStatusEl.textContent = "Audio: not enabled (tap 🔊 to enable)";
+    renderResult();
+  </script>
+</body>
+</html>
